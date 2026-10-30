@@ -1,0 +1,60 @@
+{
+  "purpose": "Every third-party file used to build the isolated SOCAPT emulation lab (ADR-0030), recorded before use. Files themselves are kept outside git (data/cache/lab/tooling or the VirtualBox folder); only text leaves the lab.",
+  "recorded_on": "2026-10-31",
+  "files": [
+    {
+      "file": "Sysmon.zip",
+      "role": "Sysmon for the Windows victim",
+      "source": "https://download.sysinternals.com/files/Sysmon.zip",
+      "version": "as served on 2026-10-30 (archive dated 2026-09-10); binary version recorded from the installed driver in the run sheet",
+      "size_bytes": 2938038,
+      "sha256": "00ecf1b46aec99299d3ae0bca79dc621458bd014b20b509d7c5c8e8c8611aa54",
+      "verification": "Microsoft publishes no checksum; the Authenticode signature of Sysmon64.exe is checked inside the VM before install"
+    },
+    {
+      "file": "sysmon.xml",
+      "role": "Sysmon configuration (lab-recording-guide.md section 3)",
+      "source": "https://raw.githubusercontent.com/OTRF/Blacksmith/f098036be97c6c51f90eb474f27fb45be2a5b7fa/resources/configs/sysmon/sysmon.xml",
+      "version": "OTRF/Blacksmith commit f098036be97c6c51f90eb474f27fb45be2a5b7fa",
+      "size_bytes": 22732,
+      "sha256": "73277a432baf2211e56b54cfaecca6974da4b82c9c0c5e46078e5c1c21435aaa",
+      "verification": "identical to the configuration recorded for the 2026-10-11 lab pilot (lab-pilot-results.md)"
+    },
+    {
+      "file": "winlogbeat-8.17.0-windows-x86_64.zip",
+      "role": "collector writing Sysmon, Security and PowerShell events to a JSON-lines file",
+      "source": "https://artifacts.elastic.co/downloads/beats/winlogbeat/winlogbeat-8.17.0-windows-x86_64.zip",
+      "version": "8.17.0 (same as the pilot)",
+      "size_bytes": 28200301,
+      "sha256": "60a47c74366b8969f114dcd93177873ef6cac71b5826af00175ca25ce9427033",
+      "verification": "SHA-512 matches Elastic's published .sha512"
+    },
+    {
+      "file": "kali-linux-2026.2-virtualbox-amd64.7z",
+      "role": "fresh Kali Linux image for the CALDERA server (not a copy of any existing VM)",
+      "source": "https://cdimage.kali.org/kali-2026.2/ (already on the host, downloaded 2026-09-06)",
+      "version": "Kali 2026.2 VirtualBox amd64",
+      "size_bytes": 3922416160,
+      "sha256": "41ed7ec51cdd3a5ca663ec09492261ba81acb26625fdda85ce7acb16909f3cee",
+      "verification": "matches https://cdimage.kali.org/kali-2026.2/SHA256SUMS"
+    },
+    {
+      "file": "7zr.exe",
+      "role": "host-side extractor for the Kali archive only (not used in the lab)",
+      "source": "https://www.7-zip.org/a/7zr.exe",
+      "version": "as served on 2026-10-31",
+      "size_bytes": 602624,
+      "sha256": "256feca8e274e5da655e2a284fabafd9f554365eb164862089dacd4e8276d282",
+      "verification": "official 7-Zip site; no published checksum"
+    },
+    {
+      "file": "Win11_25H2_English_x64_v2.iso",
+      "role": "fresh Windows 11 Pro victim (unattended install, local lab account only, never cloned from an existing VM)",
+      "source": "Microsoft Windows 11 download (already on the host, 2026-07-20)",
+      "version": "Windows 11 25H2, build 10.0.26200.8037, image 6 (Pro)",
+      "size_bytes": 8471603200,
+      "sha256": "768984706b909479417b2368438909440f2967ff05c6a9195ed2667254e465e3",
+      "verification": "recorded; Microsoft lists ISO hashes only on its interactive download page, so not compared automatically"
+    }
+  ]
+}
