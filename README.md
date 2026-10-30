@@ -2,45 +2,42 @@
 
 **Live demo — a read-only snapshot of six real investigations: https://soc-apt-attribution.vercel.app**
 
-"This looks like APT29" is usually said on technique overlap: the attack used credential dumping and
-PowerShell, and so do dozens of groups. Overlap is not identification — on the recordings measured here, a
-group known to be behind an emulation ranked between **14th and 124th** of the groups sharing its techniques.
+It reads security telemetry (Sysmon, Windows Security, PowerShell, Linux audit, Zeek, cloud audit logs, Wazuh
+alerts), detects MITRE ATT&CK® techniques with pinned Sigma and Elastic rules, joins the evidence into attack chains
+by structural facts only, and **names a threat group only when it finds an artefact of that group's own tooling**.
+Otherwise it reports behavioural overlap as what it is — a similarity, with the count it rests on — and names no
+one. Every verdict traces to the rule, the matched values and the raw record behind it.
 
-This platform reads security telemetry (Sysmon, Windows Security, PowerShell, Linux audit, Zeek, cloud audit
-logs, Wazuh alerts — from files, uploads, live followed logs or Elasticsearch), detects MITRE ATT&CK®
-techniques with pinned Sigma and Elastic rules, joins the evidence into attack chains by structural facts
-only, and **names a group only on evidence specific to that group's own tooling**. Everything else is
-reported as what it is: behavioural overlap, with the count it rests on. Every counted technique says why it
-was counted — down to which branch of which rule matched which event — and every verdict traces to the raw
-record behind it.
-
-> Status: complete — detection, correlation, attribution, live mode, analyst console and Kibana dashboard,
-> 2,979 tests, a served-model audit on every result set, and two pre-registered tests on recordings the
-> project had never seen (105 from OTRF, 169 from Splunk). A personal research and portfolio project, governed by [CLAUDE.md](CLAUDE.md):
-> never fabricate functionality, never hard-code an attribution, explain every conclusion, measure instead
-> of assuming. Decisions are recorded in 29 ADRs under [docs/architecture/adr](docs/architecture/adr).
-
-**Same pipeline, two known-answer recordings, two different verdicts.** On the APT29 evaluation a rule
-written from reporting on APT29's own tooling matched, so the group is named, with the rule and the event
-shown. On the APT3 emulation nothing group-specific was in the logs: the closest behavioural profile is
-APT41 at 72% overlap, and the platform says only that, without naming anyone.
-
-| APT29: identified by group-specific evidence | APT3: behavioural overlap only, no group named |
+| APT29 emulation: **APT29 identified** | APT3 emulation: **no group named** |
 |---|---|
 | [![APT29 attribution: identified by one tooling-artefact rule](docs/images/apt29-attribution.png)](docs/images/apt29-attribution.png) | [![APT3 attribution: closest behavioural profiles, none identified](docs/images/apt3-attribution.png)](docs/images/apt3-attribution.png) |
+| A rule written from reporting on APT29's CosmicDuke matched its service name (`javamtsup`, Security 4697) | Nothing APT3-specific was in the logs; the closest profile is APT41 at 72% overlap, and that is all it says |
+
+**Measured** (every figure generated from stored results under [data/validation](data/validation)):
+
+| Check | Result |
+|---|---|
+| Known-answer recordings (APT29, APT3 emulations; tool runs with no actor) | APT29 named, APT3 not, tool runs unnamed — **no wrong name** |
+| Technique overlap alone, as most "this looks like APT-x" claims use it | the true actor ranks **14th–124th**, so overlap never names anyone |
+| Unseen test 1, pre-registered: 105 OTRF atomic recordings ([ADR-0027](docs/architecture/adr/0027-unseen-validation-otrf-atomic.md)) | 32 of 65 authors' techniques counted (49%) on the first run; 54 of 107 (50%) after fixing what it exposed |
+| Unseen test 2, pre-registered: 169 Splunk Windows recordings ([ADR-0029](docs/architecture/adr/0029-unseen-validation-splunk-windows.md)) | 74 of 164 counted (45%), on both the baseline and the improved build; no group named |
+| Groups it can name | 15 of 176 active ATT&CK Groups (36 reviewed rules), plus advisory-indicator leads for 3 more |
+
+Commercial products name many more groups because they match against private intelligence — their own incident
+response, malware collections and customer telemetry. This platform uses only public, pinned sources, so it names
+fewer, and says so instead of guessing.
+
+> Status: complete — detection, correlation, attribution, live mode, analyst console and Kibana dashboard,
+> 2,979 tests and a served-model audit on every result set. A personal research and portfolio project, governed by
+> [CLAUDE.md](CLAUDE.md); decisions are recorded in 30 ADRs under [docs/architecture/adr](docs/architecture/adr).
+
 | **Attack chain**: tactics in first-observed order, each technique traced to its detections | **ATT&CK matrix**: observed techniques with evidence items and units |
+|---|---|
 | [![Attack chain reconstructed from the APT29 recording](docs/images/apt29-attack-chain.png)](docs/images/apt29-attack-chain.png) | [![ATT&CK matrix of what was observed in the APT29 recording](docs/images/apt29-attck-matrix.png)](docs/images/apt29-attck-matrix.png) |
 
-## Results
+## Results in detail
 
-Every figure below is generated from stored, versioned results under [data/validation](data/validation);
-the method and its corrections are in the ADRs cited.
-
-**On two sets of public attack recordings it had never seen, from two different labs, it counted about half of
-what the authors performed and named no group on any of them**
-([ADR-0027](docs/architecture/adr/0027-unseen-validation-otrf-atomic.md),
-[ADR-0029](docs/architecture/adr/0029-unseen-validation-splunk-windows.md)). Each test was written down,
-recordings selected and the build frozen before anything was run:
+Each unseen test was written down, recordings selected and the build frozen before anything was run:
 
 | Unseen test | Recordings read | Authors' techniques counted | Groups named |
 |---|--:|--:|--:|
@@ -48,14 +45,6 @@ recordings selected and the build frozen before anything was run:
 | OTRF atomic — after fixing what it exposed (now development data) | 103 of 105 | 54 of 107 (50%) | 0 |
 | Splunk attack_data Windows — baseline | 164 of 169 | 74 of 164 (45%) | 0 |
 | Splunk attack_data Windows — after the detection changes made since | 164 of 169 | 74 of 164 (45%) | 0 |
-
-**Group identification is rare by design, and right when it happens.** On the known-answer recordings:
-
-| Recording | Known actor | Verdict | Basis |
-|---|---|---|---|
-| APT29 evaluation, day 1 | APT29 | **APT29 identified** | one match of a rule written from reporting on APT29's own tooling |
-| APT3 emulation (Empire) | APT3 | not distinguishable | no group-specific artefact in the logs; APT3 ranks 14th–54th by overlap |
-| Seven LSASS credential-dumping tool runs | none | no group named | correct |
 
 What the numbers say:
 
@@ -336,7 +325,7 @@ to port 8000; set `VITE_API_TARGET` for another address). `npm run typecheck`, `
 | Task | Command |
 |---|---|
 | Everything CI runs | `ruff format --check . && ruff check . && mypy && pytest` |
-| Tests (2,200+, no Elasticsearch / Docker / network needed) | `python -m pytest` |
+| Tests (2,979, no Elasticsearch / Docker / network needed) | `python -m pytest` |
 
 > **Windows + Git Bash:** if a `.venv/Scripts/` launcher fails with `Permission denied`, use the module
 > form (`python -m mypy`, `python -m pytest`).
@@ -405,7 +394,7 @@ src/attribution_platform/
   dataplane/, api/    Elasticsearch persistence and the read-model HTTP API
   replay/             recording reader, routing, intake check
 data/                 pinned ATT&CK, Sigma, telemetry samples, intel — each with manifest + NOTICE
-docs/architecture/    architecture and 29 ADRs (decisions, measurements, rejected alternatives)
+docs/architecture/    architecture and 30 ADRs (decisions, measurements, rejected alternatives)
 scripts/              acquisition, import, reports, checks — run by a human, never at runtime
 tests/                unit, golden real-record, end-to-end and reproducibility tests
 ```

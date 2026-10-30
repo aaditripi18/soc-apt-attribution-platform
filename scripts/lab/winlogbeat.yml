@@ -1,0 +1,27 @@
+# Winlogbeat 8.17 configuration for the isolated SOCAPT lab victim
+# (docs/operations/lab-recording-guide.md section 3, ADR-0030).
+# Writes the four channels the platform reads as JSON lines to a local file;
+# nothing is sent over the network.
+
+winlogbeat.event_logs:
+  - name: Microsoft-Windows-Sysmon/Operational
+  - name: Security
+  - name: Microsoft-Windows-PowerShell/Operational
+    event_id: 4103, 4104
+  # System: service installs (7045), used by four accepted actor rules (ADR-0018 update)
+  - name: System
+
+output.file:
+  path: "C:/ProgramData/socapt-lab/winlogbeat"
+  filename: winlogbeat
+  rotate_every_kb: 102400
+  number_of_files: 1024
+  permissions: 0600
+
+setup.template.enabled: false
+setup.ilm.enabled: false
+
+logging.level: info
+logging.to_files: true
+logging.files:
+  path: "C:/ProgramData/socapt-lab/winlogbeat-logs"

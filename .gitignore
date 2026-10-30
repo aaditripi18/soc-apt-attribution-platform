@@ -58,6 +58,8 @@ Thumbs.db
 !/data/emulation-plans/
 !/data/intel/
 !/data/validation/
+# the emulation lab's download manifest (ADR-0030); lab files and credentials stay in data/cache/lab
+!/data/lab/
 
 # Interrupted-download temp file from scripts/acquire_attack_bundle.py's
 # atomic-write step — must never be committed even if a download fails.
