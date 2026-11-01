@@ -48,6 +48,42 @@
       "verification": "official 7-Zip site; no published checksum"
     },
     {
+      "file": "CALDERA 5.3.0 (git, shallow, with submodules)",
+      "role": "emulation server on SOCAPT-Kali",
+      "source": "https://github.com/apache/caldera, tag 5.3.0",
+      "version": "caldera b24f6e7a99cab19cbf417009bda9b9c6c81abc31; emu plugin fdb0bab5c9c3e1f6fcff57cdd2a4d999955cb7b8; sandcat 0a35cd525f1cfabfcf602282428055c41f144513",
+      "size_bytes": null,
+      "sha256": null,
+      "verification": "pinned by git commit (scripts/lab/kali-setup.sh prints them after install)"
+    },
+    {
+      "file": "CTID Adversary Emulation Library (git, depth 1)",
+      "role": "the plans the emu plugin runs",
+      "source": "https://github.com/center-for-threat-informed-defense/adversary_emulation_library",
+      "version": "4467a6eed6e67d25009704130e1d27d1a8007f57 (same commit as data/emulation-plans/ctid/manifest.json and ADR-0030)",
+      "size_bytes": null,
+      "sha256": null,
+      "verification": "kali-setup.sh fails unless HEAD equals the pinned commit"
+    },
+    {
+      "file": "emu plugin payloads (download_payloads.sh)",
+      "role": "third-party tools some CTID plans use, fetched by the plugin's own script; kept inside the Kali VM, never copied out",
+      "source": "the URLs listed in the emu plugin's download_payloads.sh at fdb0bab5",
+      "version": "as served on 2026-10-31",
+      "size_bytes": null,
+      "sha256": "4ffe6361b72392bb05e8e97be229d25c4db233368ba3d26dd8cb48972d1a62fc",
+      "verification": "26 files; their individual SHA-256 list is kept in the git-ignored data/cache/lab/emu-payloads.sha256, whose own SHA-256 is given here"
+    },
+    {
+      "file": "uv 0.13.6 and CPython 3.12.16",
+      "role": "Python 3.12 environment for CALDERA 5.3.0, whose pinned libraries have no wheels for Kali's Python 3.13/3.14",
+      "source": "uv from PyPI; CPython via 'uv python install 3.12' (python-build-standalone)",
+      "version": "uv 0.13.6; Python 3.12.16",
+      "size_bytes": null,
+      "sha256": null,
+      "verification": "PyPI and uv's own download checks"
+    },
+    {
       "file": "Win11_25H2_English_x64_v2.iso",
       "role": "fresh Windows 11 Pro victim (unattended install, local lab account only, never cloned from an existing VM)",
       "source": "Microsoft Windows 11 download (already on the host, 2026-07-20)",

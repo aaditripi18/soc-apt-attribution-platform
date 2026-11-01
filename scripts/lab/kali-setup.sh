@@ -29,11 +29,19 @@ if [ ! -d "${CALDERA_DIR}/.git" ]; then
         https://github.com/apache/caldera.git "${CALDERA_DIR}"
 fi
 cd "${CALDERA_DIR}"
-python3 -m venv .venv
+# CALDERA 5.3.0 pins libraries (e.g. lxml 4.9) with prebuilt wheels only up to Python 3.12;
+# Kali 2026.2 ships 3.13/3.14, so CALDERA gets its own Python 3.12 through uv.
+if [ ! -x "${HOME_DIR}/.tools/bin/uv" ]; then
+    python3 -m venv "${HOME_DIR}/.tools"
+    "${HOME_DIR}/.tools/bin/pip" install --quiet uv
+fi
+UV="${HOME_DIR}/.tools/bin/uv"
+"${UV}" python install 3.12
+rm -rf .venv
+"${UV}" venv --python 3.12 .venv
 . .venv/bin/activate
-pip install --upgrade pip wheel
-pip install -r requirements.txt
-pip install -r plugins/emu/requirements.txt
+"${UV}" pip install -r requirements.txt
+"${UV}" pip install -r plugins/emu/requirements.txt
 
 LIB="plugins/emu/data/adversary-emulation-plans"
 if [ ! -d "${LIB}/.git" ]; then
