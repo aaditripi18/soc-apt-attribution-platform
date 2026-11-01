@@ -191,3 +191,38 @@ lab reproduction of the one affirmative identification — plus **B1 and B2** �
 property that generic and benign activity is never attributed. One of R2–R4 can be added to demonstrate a
 correct-negative on a real actor's own plan if the owner wants it; all three is a large build for three predicted
 "no actor named" results. The owner decides the set; whatever set is run, its predictions are already fixed above.
+
+## Amendment B (2026-11-01, before any B2 run) — the hard-negative's exact abilities, fixed now
+
+Recorded after CALDERA 5.3.0 was installed on `SOCAPT-Kali` and its ability catalogue could be read, and **before
+B2 is run**. It fixes the set promised in Amendment A; it does not change any prediction.
+
+**B2 is a custom CALDERA adversary** built only from `stockpile` abilities that are generic, shared tooling — no
+Group's named artefact appears in any of them. The seven abilities, read from this CALDERA's `/api/v2/abilities`
+(all have a Windows executor):
+
+| Technique | Ability ID | Name |
+|---|---|---|
+| T1003.001 Credential Dumping: LSASS Memory | `0ef4cc7b-611c-4237-b20b-db36b6906554` | Leverage Procdump for lsass memory |
+| T1003.001 Credential Dumping: LSASS Memory | `7049e3ec-b822-4fdf-a4ac-18190f9b66d1` | Powerkatz (Staged) |
+| T1057 Process Discovery | `5a39d7ed-45c9-4a79-b581-e5fb99e24f65` | System processes |
+| T1016 System Network Configuration Discovery | `e8017c46-acb8-400c-a4b5-b3362b5b5baa` | Network Interface Configuration |
+| T1049 System Network Connections Discovery | `638fb6bb-ba39-4285-93d1-7e4775b033a8` | Find System Network Connections |
+| T1518.001 Security Software Discovery | `2dece965-37a0-4f70-a391-0f30e3331aba` | Discover antivirus programs |
+| T1082 System Information Discovery | `b6b105b9-41dc-490b-bc5c-80d699b82ce8` | Find OS Version |
+
+Six distinct techniques (two abilities for T1003.001), so B2 meets the lab guide's "hard" threshold of >= 2 observed
+techniques. The two credential-dumping abilities use Procdump and Mimikatz/PowerKatz — tools recorded by ATT&CK for
+dozens of Groups; the five discovery abilities are native Windows commands. None is an artefact any accepted
+actor-specific rule keys on (ADR-0018, decision basis D1: tooling identifies a Group only through a published,
+Group-specific artefact).
+
+**Predicted verdict, registered: no actor named.** B2 is the control for the property that matters most — that
+generic, malicious-looking activity is *not* attributed to a Group. What would falsify it, and so be reported as a
+finding: **B2 names any actor.** That would mean a rule keys on shared tooling rather than a Group-specific
+artefact, which ADR-0018 was written to prevent.
+
+**Defender during B2 (and R1).** The credential-dumping and tooling steps are blocked by Microsoft Defender's
+real-time protection. Before a run the victim has Tamper Protection and real-time protection turned off (recorded on
+the run sheet); the VM has no route to the host or the internet during the run (its NIC is on the isolated internal
+network only). B2 and R1 are run from the same clean snapshot, one plan per snapshot revert.
