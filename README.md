@@ -196,6 +196,15 @@ reports, not a different way of counting.
   Groups the only path is a match with an indicator a government advisory attributes to them. That is reported as
   an **advisory indicator lead**, a third party's attribution to verify — never as an identification — because
   addresses, domains and even files are reused.
+- **Every identification path is validated, and published.** For each of the 15 Groups' rules, a known-answer check
+  ([`tests/test_actor_rule_known_answers.py`](tests/test_actor_rule_known_answers.py), 111 checks) builds an event
+  carrying that rule's published artefact, runs it through the real adapter, and asserts the rule fires **and names
+  its Group** — with a negative control (the same event with neutral values fires nothing) and a coverage assertion
+  that no usable Group is skipped. The full list of the 18 attributable Groups (15 by artefact + 3 advisory leads),
+  the evidence for each, and how it is validated is regenerated into
+  [`data/validation/identification-coverage.json`](data/validation/identification-coverage.json) by
+  [`scripts/measure_identification_coverage.py`](scripts/measure_identification_coverage.py); across the real pinned
+  recordings the actor rules produce **no false firings** ([`data/validation/actor-rule-firings.json`](data/validation/actor-rule-firings.json)).
 - **Measured against the dataset authors' own technique lists** (seven single-tool recordings): about a third of
   what was performed is counted — 16 of 45, and 8 of 24 on the four recordings held out from the latest changes (17 of 45 after the
   platform's own delivery-and-execution rule, 22 of 45 once low-level detections reach their cluster

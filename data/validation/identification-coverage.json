@@ -1,0 +1,2054 @@
+{
+ "purpose": "Groups the platform can name, the evidence for each, and how it is validated.",
+ "actor_pack": "sigma-r2026-07-01-actor-specific",
+ "actor_pack_content_hash": "2a6b552f419f406cb1b6cb017e8b1f0ce718278d2de9c9dd50d81f7e0666916b",
+ "attack_kb_version": "enterprise-attack-19.2",
+ "identification": {
+  "basis": "an artefact of the Group's own tooling (SIGMA_ACTOR_PACK)",
+  "validated_by": "tests/test_actor_rule_known_answers.py -- each rule's published artefact fires the rule and names its Group; neutral values fire nothing",
+  "false_firing_check": "data/validation/actor-rule-firings.json",
+  "group_count": 15,
+  "engine_rules": 105,
+  "groups": [
+   {
+    "group": "Sandworm Team",
+    "attack_id": "G0034",
+    "engine_rules": 22,
+    "rules": [
+     {
+      "rule_id": "sigma-actor:64a871dd-83f6-4e5f-80fc-5a7ca3a8a819:000",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "endswith",
+        "value": "\\schtasks.exe"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "create"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "ONSTART"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "rundll32"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "#1"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "Sens Api"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:64a871dd-83f6-4e5f-80fc-5a7ca3a8a819:001",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "endswith",
+        "value": "\\schtasks.exe"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "create"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "ONSTART"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "rundll32"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "#1"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "OneDrive"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:64a871dd-83f6-4e5f-80fc-5a7ca3a8a819:002",
+      "artefacts": [
+       {
+        "field": "process.pe.original_file_name",
+        "operator": "equals",
+        "value": "schtasks.exe"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "create"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "ONSTART"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "rundll32"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "#1"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "Sens Api"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:64a871dd-83f6-4e5f-80fc-5a7ca3a8a819:003",
+      "artefacts": [
+       {
+        "field": "process.pe.original_file_name",
+        "operator": "equals",
+        "value": "schtasks.exe"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "create"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "ONSTART"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "rundll32"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "#1"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "OneDrive"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:64a871dd-83f6-4e5f-80fc-5a7ca3a8a819:004",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "endswith",
+        "value": "\\reg.exe"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "add"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "rundll32"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "#1"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "Sens Api"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:64a871dd-83f6-4e5f-80fc-5a7ca3a8a819:005",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "endswith",
+        "value": "\\reg.exe"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "add"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "rundll32"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "#1"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "OneDrive"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:64a871dd-83f6-4e5f-80fc-5a7ca3a8a819:006",
+      "artefacts": [
+       {
+        "field": "process.pe.original_file_name",
+        "operator": "equals",
+        "value": "reg.exe"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "add"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "rundll32"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "#1"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "Sens Api"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:64a871dd-83f6-4e5f-80fc-5a7ca3a8a819:007",
+      "artefacts": [
+       {
+        "field": "process.pe.original_file_name",
+        "operator": "equals",
+        "value": "reg.exe"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "add"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "rundll32"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "#1"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "OneDrive"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:6c130acd-0adb-4545-bcc4-2e85d0883c9a:000",
+      "artefacts": [
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": ":\\ProgramData\\"
+       },
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": "rundll32"
+       },
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": "#1"
+       },
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": "OneDrive"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:6c130acd-0adb-4545-bcc4-2e85d0883c9a:001",
+      "artefacts": [
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": ":\\ProgramData\\"
+       },
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": "rundll32"
+       },
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": "#1"
+       },
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": "Sens Api"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:6c130acd-0adb-4545-bcc4-2e85d0883c9a:002",
+      "artefacts": [
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": "\\AppData\\Local\\"
+       },
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": "rundll32"
+       },
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": "#1"
+       },
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": "OneDrive"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:6c130acd-0adb-4545-bcc4-2e85d0883c9a:003",
+      "artefacts": [
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": "\\AppData\\Local\\"
+       },
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": "rundll32"
+       },
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": "#1"
+       },
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": "Sens Api"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:c0c67b21-eb8a-4c84-a395-40473ec3b482:000",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+       },
+       {
+        "field": "registry.path",
+        "operator": "endswith",
+        "value": "\\Sens Api"
+       },
+       {
+        "field": "registry.data",
+        "operator": "contains",
+        "value": ":\\WINDOWS\\system32\\rundll32.exe"
+       },
+       {
+        "field": "registry.data",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "registry.data",
+        "operator": "contains",
+        "value": "#1"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:c0c67b21-eb8a-4c84-a395-40473ec3b482:001",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
+       },
+       {
+        "field": "registry.path",
+        "operator": "endswith",
+        "value": "\\OneDrive"
+       },
+       {
+        "field": "registry.data",
+        "operator": "contains",
+        "value": ":\\WINDOWS\\system32\\rundll32.exe"
+       },
+       {
+        "field": "registry.data",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "registry.data",
+        "operator": "contains",
+        "value": "#1"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e98f741c-6a5b-4c83-bc2a-1f4e58d07b12:000",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "endswith",
+        "value": "\\rundll32.exe"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ":\\ProgramData"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "#1"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": " -d"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e98f741c-6a5b-4c83-bc2a-1f4e58d07b12:001",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "endswith",
+        "value": "\\rundll32.exe"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ":\\ProgramData"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "endswith",
+        "value": "#1"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e98f741c-6a5b-4c83-bc2a-1f4e58d07b12:002",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "endswith",
+        "value": "\\rundll32.exe"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\AppData\\Local"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "#1"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": " -d"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e98f741c-6a5b-4c83-bc2a-1f4e58d07b12:003",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "endswith",
+        "value": "\\rundll32.exe"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\AppData\\Local"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "endswith",
+        "value": "#1"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e98f741c-6a5b-4c83-bc2a-1f4e58d07b12:004",
+      "artefacts": [
+       {
+        "field": "process.pe.original_file_name",
+        "operator": "equals",
+        "value": "RUNDLL32.EXE"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ":\\ProgramData"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "#1"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": " -d"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e98f741c-6a5b-4c83-bc2a-1f4e58d07b12:005",
+      "artefacts": [
+       {
+        "field": "process.pe.original_file_name",
+        "operator": "equals",
+        "value": "RUNDLL32.EXE"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ":\\ProgramData"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "endswith",
+        "value": "#1"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e98f741c-6a5b-4c83-bc2a-1f4e58d07b12:006",
+      "artefacts": [
+       {
+        "field": "process.pe.original_file_name",
+        "operator": "equals",
+        "value": "RUNDLL32.EXE"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\AppData\\Local"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "#1"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": " -d"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e98f741c-6a5b-4c83-bc2a-1f4e58d07b12:007",
+      "artefacts": [
+       {
+        "field": "process.pe.original_file_name",
+        "operator": "equals",
+        "value": "RUNDLL32.EXE"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\AppData\\Local"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".wll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "endswith",
+        "value": "#1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "APT29",
+    "attack_id": "G0016",
+    "engine_rules": 17,
+    "rules": [
+     {
+      "rule_id": "sigma-actor:640dc51c-7713-4faa-8a0e-e7c0d9d4654c:000",
+      "artefacts": [
+       {
+        "field": "dll.path",
+        "operator": "equals",
+        "value": "C:\\Windows\\ADFS\\version.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:cb062102-587e-4414-8efa-dbe3c7bf19c6:000",
+      "artefacts": [
+       {
+        "field": "service.name",
+        "operator": "equals",
+        "value": "javamtsup"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e64c8ef3-9f98-40c8-b71e-96110991cb4c:000",
+      "artefacts": [
+       {
+        "field": "dll.path",
+        "operator": "endswith",
+        "value": "\\AclNumsInvertHost.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e64c8ef3-9f98-40c8-b71e-96110991cb4c:001",
+      "artefacts": [
+       {
+        "field": "dll.path",
+        "operator": "endswith",
+        "value": "\\AddressResourcesSpec.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e64c8ef3-9f98-40c8-b71e-96110991cb4c:002",
+      "artefacts": [
+       {
+        "field": "dll.path",
+        "operator": "endswith",
+        "value": "\\BlendMonitorStringBuild.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e64c8ef3-9f98-40c8-b71e-96110991cb4c:003",
+      "artefacts": [
+       {
+        "field": "dll.path",
+        "operator": "endswith",
+        "value": "\\ChildPaletteConnected.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e64c8ef3-9f98-40c8-b71e-96110991cb4c:004",
+      "artefacts": [
+       {
+        "field": "dll.path",
+        "operator": "endswith",
+        "value": "\\DeregisterSeekUsers.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e64c8ef3-9f98-40c8-b71e-96110991cb4c:005",
+      "artefacts": [
+       {
+        "field": "dll.path",
+        "operator": "endswith",
+        "value": "\\HandleFrequencyAll.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e64c8ef3-9f98-40c8-b71e-96110991cb4c:006",
+      "artefacts": [
+       {
+        "field": "dll.path",
+        "operator": "endswith",
+        "value": "\\HardSwapColor.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e64c8ef3-9f98-40c8-b71e-96110991cb4c:007",
+      "artefacts": [
+       {
+        "field": "dll.path",
+        "operator": "endswith",
+        "value": "\\LengthInMemoryActivate.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e64c8ef3-9f98-40c8-b71e-96110991cb4c:008",
+      "artefacts": [
+       {
+        "field": "dll.path",
+        "operator": "endswith",
+        "value": "\\ModeBitmapNumericAnimate.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e64c8ef3-9f98-40c8-b71e-96110991cb4c:009",
+      "artefacts": [
+       {
+        "field": "dll.path",
+        "operator": "endswith",
+        "value": "\\ModeFolderSignMove.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e64c8ef3-9f98-40c8-b71e-96110991cb4c:010",
+      "artefacts": [
+       {
+        "field": "dll.path",
+        "operator": "endswith",
+        "value": "\\ParametersNamesPopup.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e64c8ef3-9f98-40c8-b71e-96110991cb4c:011",
+      "artefacts": [
+       {
+        "field": "dll.path",
+        "operator": "endswith",
+        "value": "\\PerformanceCaptionApi.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e64c8ef3-9f98-40c8-b71e-96110991cb4c:012",
+      "artefacts": [
+       {
+        "field": "dll.path",
+        "operator": "endswith",
+        "value": "\\ScrollbarHandleGet.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e64c8ef3-9f98-40c8-b71e-96110991cb4c:013",
+      "artefacts": [
+       {
+        "field": "dll.path",
+        "operator": "endswith",
+        "value": "\\UnregisterAncestorAppendAuto.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e64c8ef3-9f98-40c8-b71e-96110991cb4c:014",
+      "artefacts": [
+       {
+        "field": "dll.path",
+        "operator": "endswith",
+        "value": "\\WowIcmpRemoveReg.dll"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "APT32",
+    "attack_id": "G0050",
+    "engine_rules": 11,
+    "rules": [
+     {
+      "rule_id": "sigma-actor:4ac5fc44-a601-4c06-955b-309df8c4e9d4:000",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "\\SOFTWARE\\Classes\\CLSID\\{E08A0F4B-1F65-4D4D-9A09-BD4625B9C5A1}\\Model"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:4ac5fc44-a601-4c06-955b-309df8c4e9d4:001",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "Classes\\AppXc52346ec40fb4061ad96be0e6cb7d16a\\"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:4ac5fc44-a601-4c06-955b-309df8c4e9d4:002",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "Classes\\AppX3bbba44c6cae4d9695755183472171e2\\"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:4ac5fc44-a601-4c06-955b-309df8c4e9d4:003",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "Classes\\CLSID\\{E3517E26-8E93-458D-A6DF-8030BC80528B}\\"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:4ac5fc44-a601-4c06-955b-309df8c4e9d4:004",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "Classes\\CLSID\\{E08A0F4B-1F65-4D4D-9A09-BD4625B9C5A1}\\Model"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:4ac5fc44-a601-4c06-955b-309df8c4e9d4:005",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "\\SOFTWARE\\App\\"
+       },
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "AppXbf13d4ea2945444d8b13e2121cb6b663\\"
+       },
+       {
+        "field": "registry.path",
+        "operator": "endswith",
+        "value": "Application"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:4ac5fc44-a601-4c06-955b-309df8c4e9d4:006",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "\\SOFTWARE\\App\\"
+       },
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "AppXbf13d4ea2945444d8b13e2121cb6b663\\"
+       },
+       {
+        "field": "registry.path",
+        "operator": "endswith",
+        "value": "DefaultIcon"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:4ac5fc44-a601-4c06-955b-309df8c4e9d4:007",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "\\SOFTWARE\\App\\"
+       },
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "AppX70162486c7554f7f80f481985d67586d\\"
+       },
+       {
+        "field": "registry.path",
+        "operator": "endswith",
+        "value": "Application"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:4ac5fc44-a601-4c06-955b-309df8c4e9d4:008",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "\\SOFTWARE\\App\\"
+       },
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "AppX70162486c7554f7f80f481985d67586d\\"
+       },
+       {
+        "field": "registry.path",
+        "operator": "endswith",
+        "value": "DefaultIcon"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:4ac5fc44-a601-4c06-955b-309df8c4e9d4:009",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "\\SOFTWARE\\App\\"
+       },
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "AppX37cc7fdccd644b4f85f4b22d5a3f105a\\"
+       },
+       {
+        "field": "registry.path",
+        "operator": "endswith",
+        "value": "Application"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:4ac5fc44-a601-4c06-955b-309df8c4e9d4:010",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "\\SOFTWARE\\App\\"
+       },
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "AppX37cc7fdccd644b4f85f4b22d5a3f105a\\"
+       },
+       {
+        "field": "registry.path",
+        "operator": "endswith",
+        "value": "DefaultIcon"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "Lazarus Group",
+    "attack_id": "G0032",
+    "engine_rules": 9,
+    "rules": [
+     {
+      "rule_id": "sigma-actor:24007168-a26b-4049-90d0-ce138e13a5cf:000",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "equals",
+        "value": "C:\\ProgramShared\\PresentationHost.exe"
+       },
+       {
+        "field": "dll.path",
+        "operator": "equals",
+        "value": ":\\ProgramShared\\mscoree.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:24007168-a26b-4049-90d0-ce138e13a5cf:001",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "equals",
+        "value": "C:\\ProgramData\\Adobe\\colorcpl.exe"
+       },
+       {
+        "field": "dll.path",
+        "operator": "equals",
+        "value": "C:\\ProgramData\\Adobe\\colorui.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:24007168-a26b-4049-90d0-ce138e13a5cf:002",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "equals",
+        "value": "C:\\ProgramData\\Oracle\\Java\\fixmapi.exe"
+       },
+       {
+        "field": "dll.path",
+        "operator": "equals",
+        "value": "C:\\ProgramData\\Oracle\\Java\\mapistub.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:24007168-a26b-4049-90d0-ce138e13a5cf:003",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "equals",
+        "value": "C:\\ProgramData\\Adobe\\ARM\\tabcal.exe"
+       },
+       {
+        "field": "dll.path",
+        "operator": "equals",
+        "value": "C:\\ProgramData\\Adobe\\ARM\\HID.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:3b8e5084-4de9-449a-a40d-0e11014f2e2d:000",
+      "artefacts": [
+       {
+        "field": "scheduled_task.name",
+        "operator": "equals",
+        "value": "\\Windows TeamCity Settings User Interface"
+       },
+       {
+        "field": "scheduled_task.content",
+        "operator": "contains",
+        "value": "uTYNkfKxHiZrx3KJ"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:9f9f92ba-5300-43a4-b435-87d1ee571688:000",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tree\\"
+       },
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "Windows TeamCity Settings User Interface"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:b5495d8d-24ad-4a44-8caf-ceae9a07a5c2:000",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": " uTYNkfKxHiZrx3KJ"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:d1b65d98-37d7-4ff6-b139-2d87c1af3042:000",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "endswith",
+        "value": ":\\ProgramData\\clip.exe"
+       },
+       {
+        "field": "dll.path",
+        "operator": "endswith",
+        "value": ":\\ProgramData\\Version.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:d1b65d98-37d7-4ff6-b139-2d87c1af3042:001",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "endswith",
+        "value": ":\\ProgramData\\wsmprovhost.exe"
+       },
+       {
+        "field": "dll.path",
+        "operator": "endswith",
+        "value": ":\\ProgramData\\DSROLE.dll"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "APT28",
+    "attack_id": "G0007",
+    "engine_rules": 7,
+    "rules": [
+     {
+      "rule_id": "sigma-actor:07db928c-8632-488e-ac7d-3db847489175:002",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "endswith",
+        "value": "\\schtasks.exe"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "Create"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "/RU"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "SYSTEM"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\Microsoft\\Windows\\WinSrv"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "servtask.bat"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:07db928c-8632-488e-ac7d-3db847489175:003",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "endswith",
+        "value": "\\schtasks.exe"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "Create"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "/RU"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "SYSTEM"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\Microsoft\\Windows\\WinSrv"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "execute.bat"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:07db928c-8632-488e-ac7d-3db847489175:004",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "endswith",
+        "value": "\\schtasks.exe"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "Create"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "/RU"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "SYSTEM"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\Microsoft\\Windows\\WinSrv"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "doit.bat"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:07db928c-8632-488e-ac7d-3db847489175:005",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "endswith",
+        "value": "\\schtasks.exe"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "Delete"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "/F "
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\Microsoft\\Windows\\WinSrv"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:07db928c-8632-488e-ac7d-3db847489175:006",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "Get-ChildItem"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".save"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "Compress-Archive -DestinationPath C:\\ProgramData\\"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:5cdeb555-65de-4767-99fe-e26807465148:000",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "\\PROTOCOLS\\Handler\\rogue\\CLSID"
+       },
+       {
+        "field": "registry.data",
+        "operator": "equals",
+        "value": "{026CC6D7-34B2-33D5-B551-CA31EB6CE345}"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:d807056b-0e00-4cec-b7f8-b8b7518e382b:000",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "\\CLSID\\{026CC6D7-34B2-33D5-B551-CA31EB6CE345}\\Server"
+       },
+       {
+        "field": "registry.data",
+        "operator": "endswith",
+        "value": ".dll"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "MuddyWater",
+    "attack_id": "G0069",
+    "engine_rules": 7,
+    "rules": [
+     {
+      "rule_id": "sigma-actor:21117127-21c8-437a-ae03-4b51e5a8a088:000",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "endswith",
+        "value": ".exe Platypus"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:39466c42-c189-476a-989f-8cdb135c163a:000",
+      "artefacts": [
+       {
+        "field": "file.path",
+        "operator": "contains",
+        "value": ":\\Users\\"
+       },
+       {
+        "field": "file.path",
+        "operator": "contains",
+        "value": "\\AppData\\"
+       },
+       {
+        "field": "file.path",
+        "operator": "contains",
+        "value": "\\Roaming\\"
+       },
+       {
+        "field": "file.path",
+        "operator": "contains",
+        "value": "Microsift"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:39466c42-c189-476a-989f-8cdb135c163a:001",
+      "artefacts": [
+       {
+        "field": "file.path",
+        "operator": "contains",
+        "value": ":\\Users\\"
+       },
+       {
+        "field": "file.path",
+        "operator": "contains",
+        "value": "\\AppData\\"
+       },
+       {
+        "field": "file.path",
+        "operator": "contains",
+        "value": "\\Local\\"
+       },
+       {
+        "field": "file.path",
+        "operator": "contains",
+        "value": "Microsift"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:39466c42-c189-476a-989f-8cdb135c163a:002",
+      "artefacts": [
+       {
+        "field": "file.path",
+        "operator": "endswith",
+        "value": "\\AppData\\Local\\MicrosoftWindowsOutlookDataPlus.txt"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:65c6e3c1-fb28-4c03-a51e-84919d8185f1:000",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "\\Microsoft\\Windows\\CurrentVersion\\Run\\"
+       },
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "Microsift"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:65c6e3c1-fb28-4c03-a51e-84919d8185f1:001",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "contains",
+        "value": "\\Microsoft\\Windows\\CurrentVersion\\Run\\"
+       },
+       {
+        "field": "registry.data",
+        "operator": "contains",
+        "value": ".exe Platypus"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:a62298a3-1fe0-422f-9a68-ffbcbc5a123d:000",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "-exec bypass -w 1 -enc"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "UwB0AGEAcgB0AC0ASgBvAGIAIAAtAFMAYwByAGkAcAB0AEIAbABvAGMAawAgAHsAKABzAGEAcABzACAAKAAiAHAA"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "Turla",
+    "attack_id": "G0010",
+    "engine_rules": 7,
+    "rules": [
+     {
+      "rule_id": "sigma-actor:1228f8e2-7e79-4dea-b0ad-c91f1d5016c1:000",
+      "artefacts": [
+       {
+        "field": "service.name",
+        "operator": "equals",
+        "value": "WerFaultSvc"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:9e2e51c5-c699-4794-ba5a-29f5da40ac0c:000",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "tracert -h 10 yahoo.com"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:9e2e51c5-c699-4794-ba5a-29f5da40ac0c:001",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ".WSqmCons))|iex;"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:9e2e51c5-c699-4794-ba5a-29f5da40ac0c:002",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "Fr`omBa`se6`4Str`ing"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:b2e60816-96b2-45bd-ba91-b63578c03ef6:000",
+      "artefacts": [
+       {
+        "field": "service.name",
+        "operator": "contains",
+        "value": "WerFaultSvc"
+       },
+       {
+        "field": "service.file_name",
+        "operator": "startswith",
+        "value": "C:\\Windows\\WinSxS\\"
+       },
+       {
+        "field": "service.file_name",
+        "operator": "endswith",
+        "value": "\\WerFault.exe"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:d0fa35db-0e92-400e-aa16-d32ae2521618:000",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "endswith",
+        "value": "SECURITY\\Policy\\Secrets\\n"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:d6d9d23f-69c1-41b5-8305-fa8250bd027f:000",
+      "artefacts": [
+       {
+        "field": "file.path",
+        "operator": "equals",
+        "value": "C:\\Windows\\System32\\Com\\Comadmin.dat"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "OilRig",
+    "attack_id": "G0049",
+    "engine_rules": 6,
+    "rules": [
+     {
+      "rule_id": "sigma-actor:53ba33fd-3a50-4468-a5ef-c583635cfa92:000",
+      "artefacts": [
+       {
+        "field": "service.name",
+        "operator": "equals",
+        "value": "SC Scheduled Scan"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:53ba33fd-3a50-4468-a5ef-c583635cfa92:001",
+      "artefacts": [
+       {
+        "field": "service.name",
+        "operator": "equals",
+        "value": "UpdatMachine"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:7bdf2a7c-3acc-4091-9581-0a77dad1c5b5:000",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "endswith",
+        "value": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\UMe"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:7bdf2a7c-3acc-4091-9581-0a77dad1c5b5:001",
+      "artefacts": [
+       {
+        "field": "registry.path",
+        "operator": "endswith",
+        "value": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\UT"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:c0580559-a6bd-4ef6-b9b7-83703d98b561:000",
+      "artefacts": [
+       {
+        "field": "scheduled_task.name",
+        "operator": "equals",
+        "value": "SC Scheduled Scan"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:c0580559-a6bd-4ef6-b9b7-83703d98b561:001",
+      "artefacts": [
+       {
+        "field": "scheduled_task.name",
+        "operator": "equals",
+        "value": "UpdatMachine"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "ZIRCONIUM",
+    "attack_id": "G0128",
+    "engine_rules": 5,
+    "rules": [
+     {
+      "rule_id": "sigma-actor:03e2746e-2b31-42f1-ab7a-eb39365b2422:000",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "ldifde"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "-f -n"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "eprod.ldf"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:03e2746e-2b31-42f1-ab7a-eb39365b2422:001",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "copy \\\\"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "c$"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\aaaa\\procdump64.exe"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:03e2746e-2b31-42f1-ab7a-eb39365b2422:002",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "copy \\\\"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "c$"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\aaaa\\netsess.exe"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:03e2746e-2b31-42f1-ab7a-eb39365b2422:003",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "copy \\\\"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "c$"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\aaaa\\7za.exe"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:03e2746e-2b31-42f1-ab7a-eb39365b2422:004",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "copy \\\\"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "c$"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\c$\\aaaa\\"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "Lotus Blossom",
+    "attack_id": "G0030",
+    "engine_rules": 4,
+    "rules": [
+     {
+      "rule_id": "sigma-actor:e507feb7-5f73-4ef6-a970-91bb6f6d744f:000",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "endswith",
+        "value": "\\Microsoft\\Network\\svchost.exe"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e507feb7-5f73-4ef6-a970-91bb6f6d744f:001",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\Windows\\Caches\\NavShExt.dll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "/c del"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e507feb7-5f73-4ef6-a970-91bb6f6d744f:002",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "endswith",
+        "value": "\\AppData\\Roaming\\MICROS~1\\Windows\\Caches\\NavShExt.dll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ",Setting"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:e507feb7-5f73-4ef6-a970-91bb6f6d744f:003",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "endswith",
+        "value": "\\AppData\\Roaming\\Microsoft\\Windows\\Caches\\NavShExt.dll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": ",Setting"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "Equation",
+    "attack_id": "G0020",
+    "engine_rules": 3,
+    "rules": [
+     {
+      "rule_id": "sigma-actor:d465d1d8-27a2-4cca-9621-a800f37cf72e:000",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "-export dll_u"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:d465d1d8-27a2-4cca-9621-a800f37cf72e:001",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "endswith",
+        "value": ",dll_u"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:d465d1d8-27a2-4cca-9621-a800f37cf72e:002",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "endswith",
+        "value": " dll_u"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "APT33",
+    "attack_id": "G0064",
+    "engine_rules": 2,
+    "rules": [
+     {
+      "rule_id": "sigma-actor:2e7bbd54-2f26-476e-b4a1-ba5f1a012614:000",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "QP's*(58vaP!tF4"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:9e987c6c-4c1e-40d8-bd85-dd26fba8fdd6:000",
+      "artefacts": [
+       {
+        "field": "service.name",
+        "operator": "equals",
+        "value": "NtsSrv"
+       },
+       {
+        "field": "service.file_name",
+        "operator": "endswith",
+        "value": " LocalService"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "Mustang Panda",
+    "attack_id": "G0129",
+    "engine_rules": 2,
+    "rules": [
+     {
+      "rule_id": "sigma-actor:7806bb49-f653-48d3-a915-5115c1a85234:000",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "copy SolidPDFCreator.dll"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "C:\\Users\\Public\\Libraries\\PhotoTvRHD\\SolidPDFCreator.dll"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:7806bb49-f653-48d3-a915-5115c1a85234:001",
+      "artefacts": [
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "reg "
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "\\Windows\\CurrentVersion\\Run"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "SolidPDF"
+       },
+       {
+        "field": "process.command_line",
+        "operator": "contains",
+        "value": "C:\\Users\\Public\\Libraries\\PhotoTvRHD\\"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "TeamPCP",
+    "attack_id": "G1056",
+    "engine_rules": 2,
+    "rules": [
+     {
+      "rule_id": "sigma-actor:81c0b7f5-81c9-435e-a291-bc32fc2b72cd:000",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "contains",
+        "value": "/python3"
+       },
+       {
+        "field": "file.path",
+        "operator": "endswith",
+        "value": "/.config/sysmon/sysmon.py"
+       }
+      ]
+     },
+     {
+      "rule_id": "sigma-actor:81c0b7f5-81c9-435e-a291-bc32fc2b72cd:001",
+      "artefacts": [
+       {
+        "field": "process.executable",
+        "operator": "contains",
+        "value": "/python3"
+       },
+       {
+        "field": "file.path",
+        "operator": "endswith",
+        "value": "/.config/systemd/user/sysmon.service"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "group": "Andariel",
+    "attack_id": "G0138",
+    "engine_rules": 1,
+    "rules": [
+     {
+      "rule_id": "sigma-actor:2fef4fd9-7206-40d1-b4f5-ad6441d0cd9b:000",
+      "artefacts": [
+       {
+        "field": "file.path",
+        "operator": "endswith",
+        "value": ":\\Windows\\ADFS\\bg\\inetmgr.exe"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "advisory_lead": {
+  "basis": "an indicator a government advisory attributes to the actor (a lead to verify, never scored)",
+  "source": "data/intel/advisory-attributions.json",
+  "all_actors": [
+   "APT28 (GRU unit 26165)",
+   "APT29",
+   "Andariel",
+   "Ember Bear (GRU Unit 29155)",
+   "Fox Kitten",
+   "Volt Typhoon"
+  ],
+  "net_new_actors": [
+   "Ember Bear (GRU Unit 29155)",
+   "Fox Kitten",
+   "Volt Typhoon"
+  ],
+  "net_new_count": 3
+ },
+ "attributable_total": 18
+}
