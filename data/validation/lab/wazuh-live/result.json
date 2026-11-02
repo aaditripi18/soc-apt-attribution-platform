@@ -1,0 +1,15 @@
+{
+ "investigation_id": "investigation::3e962c4a607bdd6a1bad2704a573545a04184e43adb74a176b7cd3b9ab488879",
+ "source_id": "alerts.json",
+ "source_sha256": "c08b6b0fa4e0446cbe6720fade23cc3ed5eba2988a4be4bb5d6fe3990fec79b7",
+ "attack_kb_version": "enterprise-attack-19.2",
+ "evidence": 53,
+ "units": [
+  {
+   "group_id": "corr-group::93e624bc31080b0cefdac459983ef5a9b27d35cc6d63dc0a70bcb1ee4169ff7a",
+   "observed_techniques": 1,
+   "candidates": 18,
+   "calibration_status": "uncalibrated"
+  }
+ ]
+}

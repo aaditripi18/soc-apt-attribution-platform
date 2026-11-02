@@ -227,10 +227,14 @@ reports, not a different way of counting.
   match of one rule (a service name published in reporting on its tooling); APT3 not named; the two no-actor
   recordings left unnamed; no wrong name. By behavioural overlap alone the true actor is never first (positions
   14–124), which is why overlap is shown as similarity only.
-- **Integrations: built versus exercised.** Wazuh alerts have been read only from sample alerts in the documented
-  format, not from a running manager. The Kibana dashboard charts investigations run from the command line with
-  `--elasticsearch`; recordings uploaded through the console are not exported to it. The AI analyst has answered
-  real questions with a local model, correctly but slowly (two to four minutes each on a laptop CPU).
+- **Integrations: built and exercised.** Wazuh alerts have now been read from a **running Wazuh manager**
+  (4.14.9): real SSH brute force on the host produced rule 5712 (`T1110`), and the manager's own `alerts.json`
+  (184 alerts) ran end to end through the platform, which derived the technique and returned "no actor can be
+  singled out" — the honest result for generic brute force
+  ([data/validation/lab/wazuh-live](data/validation/lab/wazuh-live), [ADR-0023 Amendment A](docs/architecture/adr/0023-wazuh-alerts-as-input.md)).
+  The Kibana dashboard charts investigations run from the command line with `--elasticsearch`; recordings uploaded
+  through the console are not exported to it. The AI analyst has answered real questions with a local model,
+  correctly but slowly (two to four minutes each on a laptop CPU).
 
 ## Honest limitations
 

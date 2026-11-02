@@ -44,7 +44,7 @@ is only *partly* met, the row says so and links the honest limitation rather tha
 | Item | State | Link |
 |---|---|---|
 | Calibrated confidence / likelihood | Gate defined, **not yet met** — needs isolated-lab recordings of ≥4 actors | ADR-0006; `docs/operations/lab-recording-guide.md` |
-| Wazuh integration | Parser built and tested on sample alerts; **not yet run against a live manager** | ADR-0023; README "Integrations: built versus exercised" |
+| Wazuh integration | Parser built and tested on sample alerts, **and now exercised end to end against a running manager** (4.14.9) | ADR-0023 + Amendment A; `data/validation/lab/wazuh-live/` |
 | Network ↔ host linking | **Not adopted** — sensor/host clocks disagree; an offset would be inference | ADR-0012 |
 | Recall on unseen data | ~45–50% of authors' techniques counted; gaps listed by technique, not hidden | ADR-0027, ADR-0029 |
 
