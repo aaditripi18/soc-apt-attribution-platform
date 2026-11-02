@@ -1,0 +1,6 @@
+{"run_id":"B1-benign","kind":"benign baseline (ADR-0030 B1)","script":"scripts/lab/benign-admin.ps1",
+ "run_start_utc":"2026-11-02T09:23:37Z","run_end_utc":"2026-11-02T09:27:16Z",
+ "victim":{"host":"socapt-victim","ip":"10.10.10.10"},
+ "defender":"off","telemetry":"Sysmon+Security+PowerShell -> Winlogbeat; event logs cleared before the run",
+ "predicted_verdict":"no actor named","observed_verdict":"no actor named",
+ "note":"19 ordinary admin commands, no emulation tool. The javamtsup word appears 3x as PowerShell logs of the prior cleanup command (not a 4697 install), and did not trigger identification."}

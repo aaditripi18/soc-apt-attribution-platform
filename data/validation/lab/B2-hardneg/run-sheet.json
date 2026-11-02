@@ -1,0 +1,8 @@
+{"run_id":"B2-hardneg","kind":"hard negative (ADR-0030 B2 / Amendment B)","via":"CALDERA operation dc8fadb1-321f-4fba-a939-df6efd8defec",
+ "run_start_utc":"2026-11-02T09:33:06Z","agent_privilege":"Elevated",
+ "victim":{"host":"socapt-victim","ip":"10.10.10.10"},"c2":{"host":"SOCAPT-Kali","ip":"10.10.10.11"},
+ "abilities":"T1003.001 LSASS dump (built-in comsvcs.dll MiniDump) + discovery T1057/T1016/T1049/T1518.001/T1082",
+ "defender":"off","telemetry":"Sysmon+Security+PowerShell -> Winlogbeat; event logs cleared before the run",
+ "predicted_verdict":"no actor named","observed_verdict":"no actor named",
+ "deviation":"ADR-0030 Amendment B registered Procdump/PowerKatz for T1003.001, which download from the internet; the isolated lab has none, so the built-in comsvcs.dll LSASS MiniDump was used instead - same technique, generic tooling, no actor artefact. T1518.001 (wmic) failed: wmic is removed in Win11 25H2. LSASS is PPL-protected so no dump file was written, but the process-access attempt is logged as the T1003.001 signature.",
+ "note":"12 techniques observed incl. credential access; no actor-specific evidence; no actor named."}
