@@ -1,0 +1,27 @@
+{
+ "investigation_id": "investigation::ca5e1e67b6fb93bfb0f011e76eb1fbcea49402174ecaccb1b3c529a027cb8c89",
+ "source_id": "r1-apt29.zip",
+ "source_sha256": "1fdca4b102cf88b910ed86a3f8304baf267a3b85154c557439eb305b873e159a",
+ "attack_kb_version": "enterprise-attack-19.2",
+ "evidence": 33,
+ "units": [
+  {
+   "group_id": "corr-group::61e3ee2902df417ec1581aed786c34634b072a4084b0f21f77187cf5ea0b24c6",
+   "observed_techniques": 1,
+   "candidates": 21,
+   "calibration_status": "uncalibrated"
+  },
+  {
+   "group_id": "corr-group::f1bd17390b512cb75090d2c4fe036f3d7536cde9bbd0090fd9b24e294639aee2",
+   "observed_techniques": 1,
+   "candidates": 3,
+   "calibration_status": "uncalibrated"
+  },
+  {
+   "group_id": "corr-group::fe526cc765ed02b1b82ee3bc54c74716465f15f9918e678a3980f8fa1dd16bbd",
+   "observed_techniques": 3,
+   "candidates": 113,
+   "calibration_status": "uncalibrated"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "run_id": "R1-apt29",
+  "adversary": "APT29 (CTID Scenario 1) 4975696e-1d41-11eb-adc1-0242ac120002",
+  "caldera_operation_id": "68804d9f-1799-4371-ae1d-36b99523de77",
+  "run_start_utc": "2026-11-02T07:31:01Z",
+  "victim": {"host": "socapt-victim", "ip": "10.10.10.10", "agent_paw": "vxmqpr", "agent_privilege": "Elevated"},
+  "c2": {"host": "SOCAPT-Kali", "ip": "10.10.10.11", "caldera": "5.3.0"},
+  "defender": "real-time, behavior, IOAV, script, antivirus OFF; tamper OFF; C:\Users\Public excluded",
+  "telemetry": "Sysmon (OTRF config) + Windows Security (4697 etc.) + PowerShell 4103/4104 -> Winlogbeat 8.17 JSON",
+  "network": "isolated internal net socapt-lab, no internet",
+  "adr": "ADR-0030 R1; predicted verdict: APT29 named IF the javamtsup service step (persistence) succeeds",
+  "note": "No snapshot used (host storage too slow for live snapshots); single live run; logs cleared before B1/B2"
+}
