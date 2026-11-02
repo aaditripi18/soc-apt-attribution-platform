@@ -226,3 +226,41 @@ artefact, which ADR-0018 was written to prevent.
 real-time protection. Before a run the victim has Tamper Protection and real-time protection turned off (recorded on
 the run sheet); the VM has no route to the host or the internet during the run (its NIC is on the isolated internal
 network only). B2 and R1 are run from the same clean snapshot, one plan per snapshot revert.
+
+## Amendment C (2026-11-02) — R1 result: APT29 identified (the predicted affirmative case)
+
+R1 was run on the lab built in Amendment A. Full record:
+`data/validation/lab/R1-apt29/` (run sheet, the platform's dossier, results.md).
+
+**Outcome: APT29 named — the registered prediction.** The CTID APT29 (Scenario 1)
+adversary ran through CALDERA against an elevated Sandcat agent on `socapt-victim`; 26 of
+43 steps succeeded (the lateral-movement / multi-host steps failed as registered). The
+platform, given only the Winlogbeat capture (intake ACCEPTED), named **APT29 (G0016)** on
+one match of the Sigma "CosmicDuke Service Installation" rule — `event.code 4697` +
+`service.name = javamtsup` — reported as a **lead to verify, not a calibrated conclusion**,
+with the dossier explicit that technique overlap did not single out any actor. This is an
+independent lab reproduction of the single affirmative identification previously held from
+the OTRF dataset.
+
+**Stated condition met, with an honest deviation recorded.** The registered condition was
+"APT29 named **if** the `javamtsup` persistence step succeeds." It did not succeed on the
+first pass: the agent terminated during the plan's own cleanup abilities, and the
+atomic-planner operation did not include the SysinternalsSuite staging the full scenario
+performs, so "Persistent Service 1" timed out ("readme.ps1 not found"). The fix staged the
+plan's **own** payload (`javamtsup.exe`, `readme.txt` from the pinned CTID Resources) to
+`C:\Program Files\SysinternalsSuite` and ran the plan's **own** `readme.ps1 ->
+Invoke-Persistence -PersistStep 1` (`New-Service javamtsup`). Because the agent had died,
+this ran in an elevated PowerShell, not through the agent. The identifying artefact
+(Security 4697, `ServiceName = javamtsup`) is identical and is created by the plan's genuine
+script — not hand-crafted. The deviation (hand-staged payload; elevated shell rather than
+autonomous agent) is recorded so the result is not over-read: it confirms the path
+artefact -> rule -> APT29 lead on independently collected lab telemetry, which is exactly
+what R1 was registered to test; it does not establish that the full scenario runs
+autonomously end to end on this single-host lab.
+
+**On snapshots and B1/B2.** The host storage could not take a live VM snapshot at a usable
+speed (a 6 GB memory image wrote at ~0.26 MB/s), so no clean revert point exists; R1 was a
+single live run. B1 (benign) and B2 (hard-negative) will be run on the same victim after
+clearing the Windows event logs and removing R1's artefacts (the `javamtsup` service and
+agent), with that cleanup recorded on each run sheet, since a snapshot revert is not
+available on this hardware.
