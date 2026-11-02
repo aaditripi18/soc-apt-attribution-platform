@@ -22,13 +22,14 @@ one. Every verdict traces to the rule, the matched values and the raw record beh
 | Unseen test 1, pre-registered: 105 OTRF atomic recordings ([ADR-0027](docs/architecture/adr/0027-unseen-validation-otrf-atomic.md)) | 32 of 65 authors' techniques counted (49%) on the first run; 54 of 107 (50%) after fixing what it exposed |
 | Unseen test 2, pre-registered: 169 Splunk Windows recordings ([ADR-0029](docs/architecture/adr/0029-unseen-validation-splunk-windows.md)) | 74 of 164 counted (45%), on both the baseline and the improved build; no group named |
 | Groups it can name | 15 of 176 active ATT&CK Groups (36 reviewed rules), plus advisory-indicator leads for 3 more |
+| Independent lab, pre-registered ([ADR-0030](docs/architecture/adr/0030-lab-emulation-pre-registration.md)): APT29 emulation + a benign and a generic-malicious control, on telemetry we collected ourselves | APT29 named on its own artefact; both controls named no one — **all three predictions held** |
 
 Commercial products name many more groups because they match against private intelligence — their own incident
 response, malware collections and customer telemetry. This platform uses only public, pinned sources, so it names
 fewer, and says so instead of guessing.
 
 > Status: complete — detection, correlation, attribution, live mode, analyst console and Kibana dashboard,
-> 2,979 tests and a served-model audit on every result set. A personal research and portfolio project, governed by
+> 2,983 tests and a served-model audit on every result set. A personal research and portfolio project, governed by
 > [CLAUDE.md](CLAUDE.md); decisions are recorded in 30 ADRs under [docs/architecture/adr](docs/architecture/adr).
 
 | **Attack chain**: tactics in first-observed order, each technique traced to its detections | **ATT&CK matrix**: observed techniques with evidence items and units |
@@ -334,7 +335,7 @@ to port 8000; set `VITE_API_TARGET` for another address). `npm run typecheck`, `
 | Task | Command |
 |---|---|
 | Everything CI runs | `ruff format --check . && ruff check . && mypy && pytest` |
-| Tests (2,979, no Elasticsearch / Docker / network needed) | `python -m pytest` |
+| Tests (2,983, no Elasticsearch / Docker / network needed) | `python -m pytest` |
 
 > **Windows + Git Bash:** if a `.venv/Scripts/` launcher fails with `Permission denied`, use the module
 > form (`python -m mypy`, `python -m pytest`).
@@ -365,6 +366,15 @@ to port 8000; set `VITE_API_TARGET` for another address). `npm run typecheck`, `
   hidden launches, and — set step by step against CALDERA's own report
   ([ADR-0019](docs/architecture/adr/0019-investigation-views-and-ran-versus-detected.md)) — detected the named
   technique in 3 of 8 steps and has no Evidence for 3 of the 7 techniques that were run. Reported as measured.
+- **A pre-registered lab experiment** ([ADR-0030](docs/architecture/adr/0030-lab-emulation-pre-registration.md),
+  records under [data/validation/lab](data/validation/lab)): the verdicts were written down before any VM was
+  built, then three runs were made on telemetry collected in our own isolated lab (Sysmon + Windows Security +
+  PowerShell → Winlogbeat), independent of the OTRF datasets. An APT29 emulation was named **APT29** — on one match
+  of its own CosmicDuke service artefact (`javamtsup`, Security 4697), reported as a lead, not a calibrated
+  conclusion; a benign-administration baseline (B1) and a generic credential-dumping control (B2, an LSASS dump that
+  belongs to no Group) were each named by **no one**. All three pre-registered predictions held. The deviations —
+  how the artefact was produced after a staging timeout, the offline credential-dump substitution, and the
+  single-host limits — are recorded in each run sheet and in ADR-0030 Amendments C and D.
 
 Not claimed: a calibrated confidence. No calibration version exists, so none is shown.
 
@@ -408,7 +418,9 @@ scripts/              acquisition, import, reports, checks — run by a human, n
 tests/                unit, golden real-record, end-to-end and reproducibility tests
 ```
 
-Start with [docs/architecture/README.md](docs/architecture/README.md) for the ADR index.
+Start with [docs/architecture/README.md](docs/architecture/README.md) for the ADR index, or
+[docs/requirements-traceability.md](docs/requirements-traceability.md) to trace each of the project's
+own principles (CLAUDE.md) to the code, decision and validation that satisfy it.
 
 ## Data attribution
 
