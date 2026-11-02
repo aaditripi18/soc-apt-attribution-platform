@@ -1,0 +1,13 @@
+{"run_id":"wazuh-live","kind":"live integration - alerts from a running Wazuh manager (closes ADR-0023 D4)",
+ "via":"Wazuh manager 4.14.9-1 on WSL2 Ubuntu (systemd init); analysisd jsonout_output; agent 000 (manager monitoring its own host)",
+ "run_window_utc":"2026-11-02T10:17:05Z .. 2026-11-02T10:40:38Z",
+ "host":{"name":"Aaditya","agent_id":"000","note":"WSL Ubuntu host; agent 000 is the manager itself"},
+ "events":"real activity on the host, decoded by Wazuh's own analysis engine: SSH brute force (invalid-user logins over OpenSSH) -> rule 5710 (level 5, T1110.001/T1021.004) x23 and rule 5712 (level 10, T1110 Brute Force) x1; PAM session open -> rule 5501 (level 3, T1078); plus rootcheck/system-monitor baseline (rules 510/531/533/502)",
+ "telemetry":"sshd -> journald -> Wazuh logcollector/analysisd; /var/ossec/logs/alerts/alerts.json",
+ "source":{"file":"alerts.json","sha256":"c08b6b0fa4e0446cbe6720fade23cc3ed5eba2988a4be4bb5d6fe3990fec79b7","records":184,"converted":{"wazuh":184},"intake":"ACCEPTED"},
+ "attack_kb":"enterprise-attack-19.2",
+ "evidence":{"total":53,"core":1,"enrich":52,"core_technique":"T1110 (from Wazuh rule 5712, level 10)"},
+ "predicted_behaviour":"a running manager's alerts.json is read end to end; brute force is not actor-specific, so no Group is named",
+ "observed_verdict":"no actor can be singled out from this evidence (18 candidate Groups/Campaigns share T1110; none is specific)",
+ "deviation":"Realtime FIM (syscheck) did not fire under WSL2 (inotify/baseline-scan timing), so no real file-hash indicator was produced; the adapter's hash/address/domain indicator path remains validated on synthetic alerts in tests/test_wazuh_alerts.py. The endpoint is agent 000 (the manager monitoring its own host), not a separately enrolled agent; alerts are still produced by a running manager's analysis engine, which is exactly what ADR-0023 D4 had not yet tested.",
+ "note":"Flips ADR-0023 D4 'no alert file from a running Wazuh manager has been tested' and the README 'built versus exercised' line: the Wazuh integration is now exercised end to end on a running manager's own alerts.json. Raw capture git-ignored (data/cache/lab/runs/wazuh-live/capture/alerts.json), SHA-256 above."}

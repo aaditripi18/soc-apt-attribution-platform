@@ -57,3 +57,21 @@ documentation publishes no low / medium / high bands that could be cited instead
 well-formed; core and enrich tiers; an unknown id not mapped and named; no id, no Evidence; a Wazuh alert file
 investigated end to end (techniques, host, indicators). The sample alert is the shape of the Wazuh
 documentation's PsExec example.
+
+## Amendment A (2026-11-02) — exercised against a running manager
+
+D4's last bullet said only synthetic alerts had been read and *"no alert file from a running Wazuh manager has
+been tested."* That limit is now removed. A **Wazuh manager 4.14.9** was installed natively on WSL2 Ubuntu
+(systemd init, JSON alert output on), and real activity on the host was decoded by Wazuh's **own** analysis
+engine: repeated invalid-user SSH logins produced rule 5710 (level 5, `T1110.001`/`T1021.004`) and then rule 5712
+(level 10, `T1110` Brute Force) once the failures crossed Wazuh's own frequency threshold, plus a PAM-session
+`T1078` alert and baseline rootcheck/system-monitor alerts. The manager's real
+`/var/ossec/logs/alerts/alerts.json` (184 alerts, SHA-256 `c08b6b0f…`) was fed to the platform unchanged; intake
+ACCEPTED it, 53 Evidence items were derived (1 core `T1110` from rule 5712, 52 enrich), and the verdict was **"no
+actor can be singled out"** — 18 candidate Groups/Campaigns share Brute Force, none is specific to it (ADR-0018).
+The record is `data/validation/lab/wazuh-live/` (dossier, result, run sheet, results).
+
+Two honest notes carry forward: realtime FIM (syscheck) did not fire under WSL2, so no real file-hash indicator
+was produced (the indicator path stays validated on synthetic alerts in the checks above); and the endpoint is
+agent 000, the manager monitoring its own host, not a separately enrolled agent. The alerts are still the output
+of a running manager's analysis engine — the thing D4 had not tested.
