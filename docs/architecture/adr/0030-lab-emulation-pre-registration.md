@@ -264,3 +264,50 @@ single live run. B1 (benign) and B2 (hard-negative) will be run on the same vict
 clearing the Windows event logs and removing R1's artefacts (the `javamtsup` service and
 agent), with that cleanup recorded on each run sheet, since a snapshot revert is not
 available on this hardware.
+
+## Amendment D (2026-11-02) — B1 and B2 results: no actor named (both predicted negatives held)
+
+Both controls were run on the same victim after R1, each from a cleared-log state (no
+snapshot revert is available on this hardware; the `javamtsup` service and the agent were
+removed and the Sysmon/Security/PowerShell/System logs cleared before each run, recorded on
+the run sheets). Records: `data/validation/lab/B1-benign/`, `data/validation/lab/B2-hardneg/`.
+
+**B1 (benign baseline).** `scripts/lab/benign-admin.ps1` — 19 ordinary administration
+commands, no emulation tool. Verdict: **"No actor can be singled out from this evidence"**
+— 0 actor-specific matches, exactly as registered. Note: the word `javamtsup` appears three
+times in B1's capture, all as PowerShell script-block logs of the *cleanup* command run just
+before it, not a 4697 service install; the platform did **not** identify APT29 from them,
+because the rule keys on the `event.code 4697` + `service.name javamtsup` install event, not
+a text mention. A small live demonstration that identification does not false-fire on
+mentions.
+
+**B2 (hard negative).** A CALDERA operation (`dc8fadb1-...`) ran generic tooling against the
+elevated agent: an LSASS credential-access dump plus discovery (process, network
+configuration, network connections, OS version). **12 techniques** were observed, including
+credential access; **157 Groups/Campaigns share at least one** of them. Verdict: **"No actor
+can be singled out from this evidence"** — 0 actor-specific matches, as registered. This is
+the control that matters most: real, malicious-looking tooling (LSASS dumping) is **not**
+attributed to any Group, because none of it is a Group-specific artefact (ADR-0018 D1).
+
+**Deviations, recorded.** (a) ADR-0030 Amendment B registered Procdump and PowerKatz for
+T1003.001; both download from the internet, which the isolated lab deliberately lacks, so the
+built-in `comsvcs.dll` LSASS MiniDump was used instead — the same technique, equally generic,
+no actor artefact, and the prediction (no actor named) is unchanged. (b) T1518.001 ("Discover
+antivirus programs", `wmic`) failed because `wmic` is removed in Windows 11 25H2. (c) LSASS
+runs as a protected process (PPL), so no dump file was written; the credential-access
+*attempt* (a process-access to lsass) is still logged and is the detectable T1003.001 signal.
+
+## Result of ADR-0030 (R1 + B1 + B2)
+
+| Run | What ran | Predicted | Observed |
+|---|---|---|---|
+| R1 | APT29 (CTID Sc.1) emulation, `javamtsup` artefact produced | APT29 named | **APT29 named** (lead) |
+| B1 | ordinary administration | no actor named | **no actor named** |
+| B2 | generic credential-dumping + discovery | no actor named | **no actor named** |
+
+All three pre-registered predictions held. The lab gives one independent affirmative
+identification (APT29, on telemetry we collected ourselves) and two negative controls showing
+the platform names no actor on benign activity or on generic malicious tooling — the property
+ADR-0018 was built to guarantee. No verdict contradicted a registered prediction. The lab's
+limits are recorded above and in each run sheet: a single host (no lateral movement / domain
+steps), no snapshot reverts on this hardware, and the deviations in B2.

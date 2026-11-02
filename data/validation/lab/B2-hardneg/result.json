@@ -1,0 +1,27 @@
+{
+ "investigation_id": "investigation::e0569f7838dd899a7025a98cdf409fe3343078c43cfd097e1baafe4e57cd26ff",
+ "source_id": "b2-hardneg.zip",
+ "source_sha256": "ea8e0515ff3edb2a22421b53c8fb2bcc5535a4cedb649cd6e352fde27bad424c",
+ "attack_kb_version": "enterprise-attack-19.2",
+ "evidence": 222,
+ "units": [
+  {
+   "group_id": "corr-group::2603ea0e864e3e8dee53afde5542c21421a0c10902bc5f062534a981b7960a63",
+   "observed_techniques": 2,
+   "candidates": 53,
+   "calibration_status": "uncalibrated"
+  },
+  {
+   "group_id": "corr-group::93e408cc3a70c9c171a5aa098549839e6eb1367454aec3ede0e8c75c357f842f",
+   "observed_techniques": 6,
+   "candidates": 108,
+   "calibration_status": "uncalibrated"
+  },
+  {
+   "group_id": "corr-group::c9d6722703ee45c134aa97ed04cd8bffd04b9229405921fa71eed5280b1eecc8",
+   "observed_techniques": 5,
+   "candidates": 122,
+   "calibration_status": "uncalibrated"
+  }
+ ]
+}
