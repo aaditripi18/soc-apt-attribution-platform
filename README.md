@@ -29,7 +29,7 @@ response, malware collections and customer telemetry. This platform uses only pu
 fewer, and says so instead of guessing.
 
 > Status: complete — detection, correlation, attribution, live mode, analyst console and Kibana dashboard,
-> 2,983 tests and a served-model audit on every result set. A personal research and portfolio project, governed by
+> 2,983 tests and a served-model audit on every result set. My internship project at CyberKnight (Dubai, 2026), governed by
 > [CLAUDE.md](CLAUDE.md); decisions are recorded in 30 ADRs under [docs/architecture/adr](docs/architecture/adr).
 
 | **Attack chain**: tactics in first-observed order, each technique traced to its detections | **ATT&CK matrix**: observed techniques with evidence items and units |
