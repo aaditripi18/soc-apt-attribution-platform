@@ -25,7 +25,7 @@ is only *partly* met, the row says so and links the honest limitation rather tha
 | 11 | Visual polish never over correctness | Backend + validation built and frozen before frontend; overlap shown as similarity, not confidence | README status; ADR-0006 (no confidence without calibration) |
 | 12 | Decisions documented, not silently changed | 30 ADRs record every architectural decision, measurement and rejected alternative | [docs/architecture/adr](architecture/adr); index in `docs/architecture/README.md` |
 | 13 | Modular, maintainable components | Clear package boundaries per concern | Repository map in README; `src/attribution_platform/` subpackages |
-| 14 | No unnecessary complexity for appearance | Scope limits stated and held (not a SIEM; single-host lab; calibration deferred) | "How it relates to existing tools" and "Honest limitations" in README |
+| 14 | No unnecessary complexity for appearance | Scope limits stated and held (not a SIEM; single-host lab; calibration deferred) | "How it relates to existing tools" and "What makes it different" in README |
 
 ## Attribution Philosophy
 
@@ -37,7 +37,7 @@ is only *partly* met, the row says so and links the honest limitation rather tha
 | Which groups are consistent, with support/contradiction | ACH matrix over candidates with an explicit *unattributed* baseline | ADR-0005; `src/attribution_platform/attribution/` |
 | How strong, what uncertainty, what would help | Diagnosticity per technique; evidence-collection guidance lists separating techniques | ADR-0005 Amendment E; dossier "what evidence would help" |
 | Support competing hypotheses, not one answer | Candidates grouped into clusters the evidence cannot separate; overlap matrix | ADR-0021; console Attribution view |
-| Confidence scores have an understandable methodology | No confidence emitted until the calibration gate passes; gate honestly not yet met | ADR-0006; README "Honest limitations" (calibration pending) |
+| Confidence scores have an understandable methodology | No confidence emitted until the calibration gate passes; gate honestly not yet met | ADR-0006; README "What makes it different" (no confidence without calibration) |
 
 ## Partly met / explicitly deferred
 

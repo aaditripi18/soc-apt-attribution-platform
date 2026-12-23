@@ -236,17 +236,6 @@ reports, not a different way of counting.
   through the console are not exported to it. The AI analyst has answered real questions with a local model,
   correctly but slowly (two to four minutes each on a laptop CPU).
 
-## Honest limitations
-
-- **Calibration is pending.** Likelihood and confidence need recordings of at least four actors made in an
-  isolated lab ([lab recording guide](docs/operations/lab-recording-guide.md)); until then results are
-  explicitly *uncalibrated*.
-- **Public data is thin for some families.** Linux and cloud recall on the public datasets is low because
-  Sigma lacks single-event rules for many of their behaviours; Zeek rules fire on none of the corpus traffic;
-  public macOS data yields only low-level detections. All of this is measured and recorded in the ADRs.
-- **Network ↔ host linking is not adopted**: in the available data the sensor and host clocks disagree, and
-  estimating an offset would be inference, not evidence ([ADR-0012](docs/architecture/adr/0012-network-telemetry.md)).
-
 ## Running it
 
 Requires **Python 3.12**.
